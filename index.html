@@ -40,6 +40,14 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(-
 .facts{margin:18px 0 26px;font-size:15px}.facts b{font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .note{font-size:14px;color:var(--mute)}
+.af{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:8px 0 18px}
+@media(max-width:600px){.af{grid-template-columns:1fr}}
+.af label{display:grid;gap:6px;font-weight:600;font-size:15px}.af .full{grid-column:1/-1}
+.af input{font:inherit;font-size:16px;font-weight:400;min-height:44px;padding:8px 12px;border:1px solid #b9c3c8;border-radius:6px;width:100%}
+.af input[type=file]{padding:8px 0;border:0}
+.af .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.msg{margin:10px 0 0;font-size:15px}.msg.bad{color:#b3261e}
+.btn:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -49,6 +57,7 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(-
 </div>
 <script>
 {
+const APPLY_URL='';  // Google Apps Script web app URL
 const JOBS=[
  {num:'T1',title:'Controller',city:'Colton',state:'CA',posted:'2026-11-16',comp:'Annual',range:'$130,000 - $140,000',
   html:'<p><strong>Manufacturing is getting harder to find in the IE. This is a plant-level Controller seat with real projects ahead.</strong></p><p>A family-owned manufacturer is hiring a Controller to lead plant accounting. The books are in good shape. This isn’t a rebuild.</p><h3>What you’ll own</h3><ul><li>The month-end close for a $50M plant</li><li>Leading and developing a small accounting team</li></ul><h3>What you bring</h3><ul><li>5+ years of manufacturing accounting experience, including cost accounting</li></ul><h3>Why this one is worth a look</h3><ul><li>$130,000 – $140,000 base, plus a 20% target bonus</li></ul>'},
@@ -57,6 +66,7 @@ const JOBS=[
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=h=>{const d=new DOMParser().parseFromString(h,'text/html');return d.body.textContent.replace(/\s+/g,' ').trim();};
+const intro=h=>{const d=new DOMParser().parseFromString(h,'text/html');const out=[];for(const el of d.body.children){if(el.tagName!=='P')break;out.push(el.textContent.trim());}return out.join(' ').replace(/\s+/g,' ');};
 const fmt=d=>{const [y,m,dd]=d.split('-');return `${+m}/${+dd}/${y}`;};
 const long=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 let q='',loc='';
@@ -66,7 +76,7 @@ function list(){
   $('#app').innerHTML=`<div class="grid"><div class="f"><input type="search" id="q" placeholder="Search…" aria-label="Search jobs" value="${esc(q)}">
     <h2>Locations</h2><button class="loc" data-loc="" aria-pressed="${!loc}"><u>United States</u> <small>(${JOBS.length})</small></button>
     ${Object.keys(st).sort().map(s=>`<div style="padding-left:18px"><button class="loc" data-loc="${esc(s)}" aria-pressed="${loc===s}">▸ <u>${esc(s)}</u> <small>(${st[s]})</small></button></div>`).join('')}</div>
-    <div class="cards">${hits.length?hits.map(j=>{const t=txt(j.html);return `<a class="card" href="#job-${esc(j.num)}"><h3>${esc(j.title)}</h3><p>${esc(t.length>380?t.slice(0,380).replace(/\s\S*$/,'')+'…':t)}</p><div class="meta">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States &nbsp;|&nbsp; Posted ${esc(fmt(j.posted))}</div></a>`}).join(''):'<p class="empty">No open jobs match that search.</p>'}</div></div>`;
+    <div class="cards">${hits.length?hits.map(j=>{const t=intro(j.html);return `<a class="card" href="#job-${esc(j.num)}"><h3>${esc(j.title)}</h3><p>${esc(t.length>380?t.slice(0,380).replace(/\s\S*$/,'')+'…':t)}</p><div class="meta">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States &nbsp;|&nbsp; Posted ${esc(fmt(j.posted))}</div></a>`}).join(''):'<p class="empty">No open jobs match that search.</p>'}</div></div>`;
   const i=$('#q');i.oninput=e=>{q=e.target.value.trim().toLowerCase();list();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length);};
   document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{loc=b.dataset.loc;list();});
 }
@@ -74,10 +84,35 @@ function job(num){const j=JOBS.find(x=>x.num===num);if(!j){list();return;}
   $('#app').innerHTML=`<div class="job"><a href="#">← Back to all jobs</a><h1>${esc(j.title)}</h1><div class="where">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States</div>
    <div class="body">${j.html}</div>
    <div class="facts"><div><b>Compensation</b> ${esc(j.comp)}</div><div><b>Salary Range</b> ${esc(j.range)}</div><div><b>Posted:</b> ${esc(long(j.posted))}</div><div><b>Job #</b> ${esc(j.num)}</div></div>
-   <button class="btn" id="apply">Apply now</button><p class="note" id="an"></p></div>`;
-  $('#apply').onclick=()=>{$('#an').textContent='Applying isn’t set up on this test page yet. That’s the next test.';};
+   <a class="btn" href="#apply-${esc(j.num)}">Apply now</a></div>`;
   scrollTo(0,0);}
-function route(){const h=location.hash.slice(1);if(h.startsWith('job-'))job(h.slice(4));else list();}
+function apply(num){const j=JOBS.find(x=>x.num===num);if(!j){list();return;}
+  $('#app').innerHTML=`<div class="job"><a href="#job-${esc(j.num)}">← Back to job details</a><h1>Apply to ${esc(j.title)}</h1><div class="where">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States</div>
+   <form id="af" class="af" novalidate>
+    <label>First name *<input name="first" autocomplete="given-name" required></label>
+    <label>Last name *<input name="last" autocomplete="family-name" required></label>
+    <label>Email *<input name="email" type="email" autocomplete="email" required></label>
+    <label>Phone *<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label class="full">Resume (PDF, DOC or DOCX, up to 10 MB) *<input name="resume" type="file" accept=".pdf,.doc,.docx" required></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="full"><button class="btn" type="submit" id="asub">Submit application</button><p class="msg" id="amsg" role="status"></p></div>
+   </form><p class="note">By applying, you agree that Optim Recruiting may contact you about this and other opportunities. Our privacy policy is at optimrecruiting.com/privacy.</p></div>`;
+  $('#af').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#amsg'),b=$('#asub');m.className='msg';
+    const v=k=>f.elements[k].value.trim();const file=f.resume.files[0];
+    const err=!v('first')||!v('last')?'Please enter your first and last name.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))?'Please enter a valid email address.':v('phone').replace(/\D/g,'').length<7?'Please enter a valid phone number.':!file?'Please attach your resume.':!/\.(pdf|docx?)$/i.test(file.name)?'Please upload your resume as a PDF, DOC or DOCX file.':file.size>10*1024*1024?'Your resume is over 10 MB. Please upload a smaller file.':'';
+    if(err){m.textContent=err;m.className='msg bad';return;}
+    if(!APPLY_URL){m.textContent='Applications are not connected on this test page yet.';m.className='msg bad';return;}
+    b.disabled=true;b.textContent='Sending…';
+    try{const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no(r.error);r.readAsDataURL(file);});
+      const type=/\.pdf$/i.test(file.name)?'application/pdf':/\.docx$/i.test(file.name)?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/msword';
+      const res=await fetch(APPLY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({job:j.num,title:j.title,first:v('first'),last:v('last'),email:v('email'),phone:v('phone'),website:f.website.value,fileName:file.name,mimeType:type,fileB64:b64})});
+      const out=await res.json();
+      if(out.ok){$('#app').innerHTML=`<div class="job"><h1>Thanks, ${esc(v('first'))}.</h1><p>Your application for ${esc(j.title)} is in. We review every application and will reach out if your background is a fit.</p><p><a href="#">See all open jobs</a></p></div>`;scrollTo(0,0);}
+      else{m.textContent=out.error||'Something went wrong. Please try again.';m.className='msg bad';}
+    }catch(x){m.textContent='We could not send your application. Please check your connection and try again.';m.className='msg bad';}
+    finally{if(b.isConnected){b.disabled=false;b.textContent='Submit application';}}};
+  scrollTo(0,0);}
+function route(){const h=location.hash.slice(1);if(h.startsWith('apply-'))apply(h.slice(6));else if(h.startsWith('job-'))job(h.slice(4));else list();}
 addEventListener('hashchange',route);route();
 }
 </script>
