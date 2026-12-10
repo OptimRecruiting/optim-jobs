@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optim Jobs Test</title>
+<meta name="claude:search" content="A test version of Optim Recruiting's public job board: a searchable list of open jobs with a location filter, a page for each job's full posting and an apply step. Built to check that the board opens for visitors who aren't signed in and can be embedded on the company website. Works like a careers page or job board.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, calm careers listing that sits inside Optim's website.
+   IDEA: Crelate's embedded job board, cleaner.
+   PICTURE: the job cards are the page.
+   COLOUR and TYPE: white, #F7F8F9 cards, #0E7CA6 titles and links, ink #151C20; Source Sans 3.
+   LAYOUT: filters left, cards right; stacks on phones. */
+:root{color-scheme:light;--bg:#fff;--card:#F6F7F8;--ink:#151C20;--mute:#4f5b62;--line:#dfe5e8;--acc:#0E7CA6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(3vw,14px) 40px}
+.test{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:8px 14px;border:1px solid #b9c3c8;border-radius:999px;min-height:44px}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.f h2{font-size:18px;margin:26px 0 8px}
+.loc{display:flex;gap:6px;align-items:baseline;background:none;border:0;padding:4px 0;font:inherit;color:var(--ink);cursor:pointer;min-height:32px}
+.loc u{text-underline-offset:3px}.loc small{color:var(--mute)}.loc[aria-pressed=true]{font-weight:700}
+.cards{display:grid;gap:22px}
+.card{display:block;background:var(--card);border-radius:12px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{background:#eef1f3}
+.card h3{margin:0 0 6px;font-size:20px;color:var(--acc);font-weight:600}
+.card p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.meta{font-weight:600;font-size:15px}
+.empty{color:var(--mute)}
+.job{max-width:820px}
+.job h1{font-size:32px;line-height:1.1;color:var(--acc);margin:18px 0 4px}
+.job .where{color:var(--mute);font-size:19px;margin-bottom:22px}
+.body p{margin:0 0 14px}.body ul{margin:0 0 16px;padding-left:22px}.body li{margin-bottom:4px}.body h3{font-size:18px;margin:20px 0 8px}
+.facts{margin:18px 0 26px;font-size:15px}.facts b{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.note{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="test">Test page for the Optim job board. Sample jobs only.</p>
+  <div id="app"></div>
+</div>
+<script>
+{
+const JOBS=[
+ {num:'T1',title:'Controller',city:'Colton',state:'CA',posted:'2026-11-16',comp:'Annual',range:'$130,000 - $140,000',
+  html:'<p><strong>Manufacturing is getting harder to find in the IE. This is a plant-level Controller seat with real projects ahead.</strong></p><p>A family-owned manufacturer is hiring a Controller to lead plant accounting. The books are in good shape. This isn’t a rebuild.</p><h3>What you’ll own</h3><ul><li>The month-end close for a $50M plant</li><li>Leading and developing a small accounting team</li></ul><h3>What you bring</h3><ul><li>5+ years of manufacturing accounting experience, including cost accounting</li></ul><h3>Why this one is worth a look</h3><ul><li>$130,000 – $140,000 base, plus a 20% target bonus</li></ul>'},
+ {num:'T2',title:'VP Operations',city:'Temecula',state:'CA',posted:'2026-11-23',comp:'Annual',range:'$230,000 - $280,000',
+  html:'<p><strong>This operation doesn’t need another system. It needs a leader on the floor.</strong></p><p>A consumer product goods manufacturer in Temecula is hiring a Vice President of Operations to lead manufacturing, quality, maintenance, logistics and safety across four sites.</p><h3>What you’ll own</h3><ul><li>Leading 5 direct reports across four sites</li><li>Quality and food safety, including an SQF audit in March</li></ul><h3>What you bring</h3><ul><li>10+ years of manufacturing and operations leadership</li></ul><h3>Why this one is worth a look</h3><ul><li>$230,000–$280,000 depending on experience, plus a 30% bonus target</li></ul>'}];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txt=h=>{const d=new DOMParser().parseFromString(h,'text/html');return d.body.textContent.replace(/\s+/g,' ').trim();};
+const fmt=d=>{const [y,m,dd]=d.split('-');return `${+m}/${+dd}/${y}`;};
+const long=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+let q='',loc='';
+function list(){
+  const hits=JOBS.filter(j=>(!q||`${j.title} ${txt(j.html)} ${j.city}`.toLowerCase().includes(q))&&(!loc||j.state===loc)).sort((a,b)=>b.posted.localeCompare(a.posted));
+  const st={};JOBS.forEach(j=>st[j.state]=(st[j.state]||0)+1);
+  $('#app').innerHTML=`<div class="grid"><div class="f"><input type="search" id="q" placeholder="Search…" aria-label="Search jobs" value="${esc(q)}">
+    <h2>Locations</h2><button class="loc" data-loc="" aria-pressed="${!loc}"><u>United States</u> <small>(${JOBS.length})</small></button>
+    ${Object.keys(st).sort().map(s=>`<div style="padding-left:18px"><button class="loc" data-loc="${esc(s)}" aria-pressed="${loc===s}">▸ <u>${esc(s)}</u> <small>(${st[s]})</small></button></div>`).join('')}</div>
+    <div class="cards">${hits.length?hits.map(j=>{const t=txt(j.html);return `<a class="card" href="#job-${esc(j.num)}"><h3>${esc(j.title)}</h3><p>${esc(t.length>380?t.slice(0,380).replace(/\s\S*$/,'')+'…':t)}</p><div class="meta">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States &nbsp;|&nbsp; Posted ${esc(fmt(j.posted))}</div></a>`}).join(''):'<p class="empty">No open jobs match that search.</p>'}</div></div>`;
+  const i=$('#q');i.oninput=e=>{q=e.target.value.trim().toLowerCase();list();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length);};
+  document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{loc=b.dataset.loc;list();});
+}
+function job(num){const j=JOBS.find(x=>x.num===num);if(!j){list();return;}
+  $('#app').innerHTML=`<div class="job"><a href="#">← Back to all jobs</a><h1>${esc(j.title)}</h1><div class="where">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States</div>
+   <div class="body">${j.html}</div>
+   <div class="facts"><div><b>Compensation</b> ${esc(j.comp)}</div><div><b>Salary Range</b> ${esc(j.range)}</div><div><b>Posted:</b> ${esc(long(j.posted))}</div><div><b>Job #</b> ${esc(j.num)}</div></div>
+   <button class="btn" id="apply">Apply now</button><p class="note" id="an"></p></div>`;
+  $('#apply').onclick=()=>{$('#an').textContent='Applying isn’t set up on this test page yet. That’s the next test.';};
+  scrollTo(0,0);}
+function route(){const h=location.hash.slice(1);if(h.startsWith('job-'))job(h.slice(4));else list();}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
