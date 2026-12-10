@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Optim Jobs Test</title>
-<meta name="claude:search" content="A test version of Optim Recruiting's public job board: a searchable list of open jobs with a location filter, a page for each job's full posting and an apply step. Built to check that the board opens for visitors who aren't signed in and can be embedded on the company website. Works like a careers page or job board.">
+<title>Optim Recruiting open jobs</title>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain, calm careers listing that sits inside Optim's website.
@@ -52,17 +51,12 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(-
 </head>
 <body>
 <div class="wrap">
-  <p class="test">Test page for the Optim job board. Sample jobs only.</p>
   <div id="app"></div>
 </div>
 <script>
 {
 const APPLY_URL='https://script.google.com/macros/s/AKfycbz2K9VLkWWqTpYkQQ2QLbjroOjxCG9swsidNAkrAjYtoT82aS3P3TR2GjVzFXTMHxfx/exec';  // Google Apps Script web app URL
-const JOBS=[
- {num:'T1',title:'Controller',city:'Colton',state:'CA',posted:'2026-11-16',comp:'Annual',range:'$130,000 - $140,000',
-  html:'<p><strong>Manufacturing is getting harder to find in the IE. This is a plant-level Controller seat with real projects ahead.</strong></p><p>A family-owned manufacturer is hiring a Controller to lead plant accounting. The books are in good shape. This isn’t a rebuild.</p><h3>What you’ll own</h3><ul><li>The month-end close for a $50M plant</li><li>Leading and developing a small accounting team</li></ul><h3>What you bring</h3><ul><li>5+ years of manufacturing accounting experience, including cost accounting</li></ul><h3>Why this one is worth a look</h3><ul><li>$130,000 – $140,000 base, plus a 20% target bonus</li></ul>'},
- {num:'T2',title:'VP Operations',city:'Temecula',state:'CA',posted:'2026-11-23',comp:'Annual',range:'$230,000 - $280,000',
-  html:'<p><strong>This operation doesn’t need another system. It needs a leader on the floor.</strong></p><p>A consumer product goods manufacturer in Temecula is hiring a Vice President of Operations to lead manufacturing, quality, maintenance, logistics and safety across four sites.</p><h3>What you’ll own</h3><ul><li>Leading 5 direct reports across four sites</li><li>Quality and food safety, including an SQF audit in March</li></ul><h3>What you bring</h3><ul><li>10+ years of manufacturing and operations leadership</li></ul><h3>Why this one is worth a look</h3><ul><li>$230,000–$280,000 depending on experience, plus a 30% bonus target</li></ul>'}];
+let JOBS=[];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=h=>{const d=new DOMParser().parseFromString(h,'text/html');return d.body.textContent.replace(/\s+/g,' ').trim();};
@@ -76,14 +70,14 @@ function list(){
   $('#app').innerHTML=`<div class="grid"><div class="f"><input type="search" id="q" placeholder="Search…" aria-label="Search jobs" value="${esc(q)}">
     <h2>Locations</h2><button class="loc" data-loc="" aria-pressed="${!loc}"><u>United States</u> <small>(${JOBS.length})</small></button>
     ${Object.keys(st).sort().map(s=>`<div style="padding-left:18px"><button class="loc" data-loc="${esc(s)}" aria-pressed="${loc===s}">▸ <u>${esc(s)}</u> <small>(${st[s]})</small></button></div>`).join('')}</div>
-    <div class="cards">${hits.length?hits.map(j=>{const t=intro(j.html);return `<a class="card" href="#job-${esc(j.num)}"><h3>${esc(j.title)}</h3><p>${esc(t.length>380?t.slice(0,380).replace(/\s\S*$/,'')+'…':t)}</p><div class="meta">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States &nbsp;|&nbsp; Posted ${esc(fmt(j.posted))}</div></a>`}).join(''):'<p class="empty">No open jobs match that search.</p>'}</div></div>`;
+    <div class="cards">${hits.length?hits.map(j=>{const t=intro(j.html);return `<a class="card" href="#job-${esc(j.num)}"><h3>${esc(j.title)}</h3><p>${esc(t.length>380?t.slice(0,380).replace(/\s\S*$/,'')+'…':t)}</p><div class="meta">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States &nbsp;|&nbsp; Posted ${esc(fmt(j.posted))}</div></a>`}).join(''):(JOBS.length?'<p class="empty">No open jobs match that search.</p>':'<p class="empty">There are no open jobs posted right now. Check back soon.</p>')}</div></div>`;
   const i=$('#q');i.oninput=e=>{q=e.target.value.trim().toLowerCase();list();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length);};
   document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{loc=b.dataset.loc;list();});
 }
 function job(num){const j=JOBS.find(x=>x.num===num);if(!j){list();return;}
   $('#app').innerHTML=`<div class="job"><a href="#">← Back to all jobs</a><h1>${esc(j.title)}</h1><div class="where">Optim Recruiting - ${esc(j.city)}, ${esc(j.state)}, United States</div>
    <div class="body">${j.html}</div>
-   <div class="facts"><div><b>Compensation</b> ${esc(j.comp)}</div><div><b>Salary Range</b> ${esc(j.range)}</div><div><b>Posted:</b> ${esc(long(j.posted))}</div><div><b>Job #</b> ${esc(j.num)}</div></div>
+   <div class="facts"><div><b>Posted:</b> ${esc(long(j.posted))}</div><div><b>Job #</b> ${esc(j.num)}</div></div>
    <a class="btn" href="#apply-${esc(j.num)}">Apply now</a></div>`;
   scrollTo(0,0);}
 function apply(num){const j=JOBS.find(x=>x.num===num);if(!j){list();return;}
@@ -113,7 +107,9 @@ function apply(num){const j=JOBS.find(x=>x.num===num);if(!j){list();return;}
     finally{if(b.isConnected){b.disabled=false;b.textContent='Submit application';}}};
   scrollTo(0,0);}
 function route(){const h=location.hash.slice(1);if(h.startsWith('apply-'))apply(h.slice(6));else if(h.startsWith('job-'))job(h.slice(4));else list();}
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);
+$('#app').innerHTML='<p class="empty">Loading open jobs…</p>';
+fetch('jobs.json?'+Date.now()).then(r=>r.ok?r.json():{jobs:[]}).then(d=>{JOBS=(d.jobs||[]).map(j=>({...j,num:String(j.num)}));route();}).catch(()=>{$('#app').innerHTML='<p class="empty">Open jobs could not be loaded. Please refresh the page.</p>';});
 }
 </script>
 </body>
