@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Review and sign · Optim Recruiting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain, official. The agreement is the page; the signing form sits under it.
+   COLOUR and TYPE: white, ink #151C20, accent #0E7CA6 (text-safe), Optim cyan only as a fill; Source Sans 3 for the page, Times for the agreement. */
+@font-face{font-family:"Optim Signature";src:url("https://cdn.jsdelivr.net/npm/@fontsource/mrs-saint-delafield@5.3.1/files/mrs-saint-delafield-latin-400-normal.woff2") format("woff2");font-display:block}
+:root{color-scheme:light;--bg:#fff;--card:#F6F7F8;--ink:#151C20;--mute:#4f5b62;--line:#dfe5e8;--acc:#0E7CA6;--bad:#b3261e;--ok:#1d6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eef1f3;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
+a{color:var(--acc)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand img{width:30px;height:30px}
+.top .meta{font-size:14px;color:var(--mute);text-align:right}
+.wrap{max-width:880px;margin:0 auto;padding:22px 14px 60px}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.note h1{font-size:22px;margin:0 0 4px}
+.note p{margin:0;color:var(--mute)}
+.paper{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:46px clamp(18px,6vw,64px);font:15px/1.5 "Times New Roman",Times,serif;color:#000}
+.paper h2{text-align:center;font-size:17px;margin:0 0 16px;letter-spacing:.02em}
+.paper p{margin:0 0 10px;text-align:justify;hyphens:auto}
+.paper .sh{font-weight:700;text-decoration:underline}
+.paper table.fees{border-collapse:collapse;margin:6px auto 12px}
+.paper table.fees th,.paper table.fees td{border:1px solid #000;padding:2px 22px;text-align:center}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px}
+@media(max-width:620px){.sigs{grid-template-columns:1fr}}
+.sigs div{line-height:1.45}
+.sigline{display:flex;align-items:flex-end;gap:6px;min-height:54px;border-bottom:1px solid #000;margin:6px 0 4px}
+.sigline img{max-height:48px;max-width:190px}
+.sigline .typed{font-family:"Optim Signature",cursive;font-size:36px;line-height:1;color:#12204e;padding-bottom:2px}
+.sigline .ph{color:#9aa5ab;font:italic 14px "Source Sans 3",sans-serif;padding-bottom:4px}
+.form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 22px;margin-top:18px}
+.form h2{margin:0 0 4px;font-size:20px}
+.form .sub{margin:0 0 16px;color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+label.f{display:block;font-weight:600;font-size:15px}
+label.f input{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:16px;padding:9px 12px;border:1px solid #b9c3c8;border-radius:8px;min-height:44px}
+.preview{margin:16px 0 6px;font-size:14px;color:var(--mute)}
+.adopt{border:1px dashed #b9c3c8;border-radius:8px;padding:10px 14px;min-height:70px;display:flex;align-items:center;background:#fbfcfc}
+.adopt span{font-family:"Optim Signature",cursive;font-size:44px;color:#12204e;line-height:1.1}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-weight:700;border:0;cursor:pointer;margin-top:18px}
+.btn[disabled]{opacity:.6;cursor:default}
+.msg{margin-top:10px;font-size:15px;min-height:1.2em}.msg.bad{color:var(--bad)}
+.done{text-align:center;padding:40px 20px}
+.done .tick{width:56px;height:56px;border-radius:50%;background:#36BAE9;display:inline-grid;place-items:center;margin-bottom:10px}
+.small{font-size:13px;color:var(--mute)}
+.load{color:var(--mute);padding:40px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand"><img src="optim-mark.png" alt="" width="30" height="30"><span>Optim Recruiting</span></div>
+  <div class="meta" id="meta"></div>
+</div></div>
+<main class="wrap" id="app"><p class="load">Loading the agreement…</p></main>
+<script>
+// Signing service (Google Apps Script web app). Filled in after deployment.
+const AGR_URL='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dot=s=>String(s||'').replace(/\.\s*$/,'');
+const q=new URLSearchParams(location.search),T=(q.get('t')||'').trim(),PREVIEW=q.get('p')==='1';
+let D=null;
+
+function fail(t){$('#app').innerHTML=`<div class="note"><h1>We can't open this agreement</h1><p>${esc(t)}</p></div>`;}
+
+async function load(){
+  if(!/^[a-f0-9]{32}$/.test(T)){fail('This signing link is incomplete. Please open the link from your email again.');return;}
+  if(!AGR_URL){fail('Signing is not connected yet.');return;}
+  try{const r=await fetch(`${AGR_URL}?a=view&t=${T}${PREVIEW?'&p=1':''}`);D=await r.json();}
+  catch(e){fail('We could not reach the signing service. Please check your connection and reload this page.');return;}
+  if(!D.ok){fail(D.error||'This agreement is not available.');return;}
+  render();
+}
+
+function agreementHtml(){const p=D.parts;let h=`<h2>${esc(p.title)}</h2><p>${esc(p.intro)}</p>`;
+  for(const s of p.sections){h+=`<p>${s.n}.&nbsp;&nbsp;<span class="sh">${esc(s.h)}</span>.&nbsp;&nbsp;${esc(s.t)}</p>`;
+    if(s.table)h+=`<table class="fees"><thead><tr><th>Category</th><th>Flat Fee</th></tr></thead><tbody>${s.table.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table><p>${esc(s.after)}</p>`;}
+  h+=`<p>${esc(p.witness)}</p>`;
+  h+=`<div class="sigs"><div>Optim Recruiting LLC,<br>a California limited liability company<div class="sigline">By: <img src="${esc(D.optimSig)}" alt="Signature of Cole Sperry"></div>Name: Cole Sperry<br>Title: Managing Member<br>Date: ${esc(D.optimDate)}</div>
+    <div>${esc(D.client)}<br>&nbsp;<div class="sigline">By: <span id="sigTyped" class="ph">Signs below</span></div>Name: <span id="sigName">${esc(D.signerName)}</span><br>Title: <span id="sigTitle">${esc(D.signerTitle)}</span><br>Date: <span id="sigDate">date of signing</span></div></div>`;
+  return h;}
+
+function render(){
+  $('#meta').innerHTML=`${esc(D.kindLabel)}<br>${D.expires?'Link expires '+esc(D.expires):''}`;
+  const pv=D.preview?`<div class="note"><h1>Preview</h1><p>This is how the agreement will look to the client. Signing is turned off in preview.</p></div>`:
+    `<div class="note"><h1>Review and sign</h1><p>${esc(D.sentBy||'Optim Recruiting')} sent this Contingent Search Agreement for ${esc(dot(D.client))}. Please read it in full, then sign at the bottom of the page.</p></div>`;
+  $('#app').innerHTML=pv+`<article class="paper" aria-label="Contingent Search Agreement">${agreementHtml()}</article>`+(D.preview?'':
+  `<form class="form" id="sf" novalidate autocomplete="off">
+    <h2>Sign the agreement</h2>
+    <p class="sub">Sent to ${esc(D.signerEmail)}. If someone else at ${esc(D.client)} should sign, reply to the email you received and we'll send it to them.</p>
+    <div class="row">
+      <label class="f">Full name<input name="name" value="${esc(D.signerName)}" autocomplete="name" required></label>
+      <label class="f">Title<input name="title" value="${esc(D.signerTitle)}" autocomplete="organization-title" required></label>
+    </div>
+    <p class="preview">Your signature</p>
+    <div class="adopt" aria-live="polite"><span id="adopt"></span></div>
+    <label class="chk"><input type="checkbox" name="consent"> <span>I agree to use electronic records and signatures for this agreement. My electronic signature is legally binding, the same as a handwritten signature.</span></label>
+    <label class="chk"><input type="checkbox" name="authority"> <span>I am authorized to sign this agreement on behalf of ${esc(dot(D.client))}.</span></label>
+    <button class="btn" id="sb" type="submit">Sign</button>
+    <div class="msg" id="sm" role="status"></div>
+    <p class="small">When you sign, we record the time, your typed name and title, and your browser details, and email a signed copy to you and to Optim Recruiting.</p>
+  </form>`);
+  if(D.preview)return;
+  const f=$('#sf');const upd=()=>{const n=f.name.value.trim(),t=f.title.value.trim();$('#adopt').textContent=n;
+    $('#sigTyped').textContent=n||'Signs below';$('#sigTyped').className=n?'typed':'ph';$('#sigName').textContent=n;$('#sigTitle').textContent=t;};
+  f.addEventListener('input',upd);upd();
+  f.addEventListener('submit',submit);
+}
+
+async function sigPng(name){await document.fonts.load('48px "Optim Signature"');
+  const c=document.createElement('canvas'),x=c.getContext('2d');x.font='96px "Optim Signature"';const w=Math.ceil(x.measureText(name).width)+60;
+  c.width=Math.min(Math.max(w,300),1600);c.height=170;const y=c.getContext('2d');y.font='96px "Optim Signature"';y.fillStyle='#12204e';y.textBaseline='alphabetic';y.fillText(name,30,115);
+  return c.toDataURL('image/png');}
+
+async function getIp(){try{const ac=new AbortController();setTimeout(()=>ac.abort(),3000);const r=await fetch('https://api.ipify.org?format=json',{signal:ac.signal});const j=await r.json();return j.ip||'';}catch(e){return '';}}
+
+async function submit(e){e.preventDefault();const f=e.target,m=$('#sm'),b=$('#sb');m.className='msg';m.textContent='';
+  const name=f.name.value.replace(/\s+/g,' ').trim(),title=f.title.value.replace(/\s+/g,' ').trim();
+  const err=name.length<3||!name.includes(' ')?'Please type your full name (first and last).':title.length<2?'Please enter your title.':!f.consent.checked||!f.authority.checked?'Please check both boxes to sign.':'';
+  if(err){m.textContent=err;m.className='msg bad';return;}
+  b.disabled=true;b.textContent='Signing…';
+  try{const [sig,ip]=await Promise.all([sigPng(name),getIp()]);
+    const r=await fetch(AGR_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'sign',t:T,name,title,consent:true,authority:true,sig,ip,ua:navigator.userAgent})});
+    const out=await r.json();
+    if(out.ok){$('#app').innerHTML=`<div class="note done"><div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div><h1>Signed. Thank you, ${esc(name.split(' ')[0])}.</h1><p>The agreement was signed on ${esc(out.signedAt)}. A signed copy is on its way to ${esc(out.email)}.</p></div>`;scrollTo(0,0);}
+    else{m.textContent=out.error||'Something went wrong. Please try again.';m.className='msg bad';if(out.signed||out.expired){b.remove();}}
+  }catch(x){m.textContent='We could not reach the signing service. Nothing was signed. Please check your connection and try again.';m.className='msg bad';}
+  finally{if(b.isConnected){b.disabled=false;b.textContent='Sign';}}}
+
+load();
+</script>
+</body>
+</html>
