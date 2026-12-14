@@ -96,7 +96,7 @@ function agreementHtml(){const p=D.parts;let h=`<h2>${esc(p.title)}</h2><p>${esc
   return h;}
 
 function render(){
-  $('#meta').innerHTML=`${esc(D.kindLabel)}<br>${D.expires?'Link expires '+esc(D.expires):''}`;
+  $('#meta').innerHTML=D.expires?'Link expires '+esc(D.expires):'';
   const pv=D.preview?`<div class="note"><h1>Preview</h1><p>This is how the agreement will look to the client. Signing is turned off in preview.</p></div>`:
     `<div class="note"><h1>Review and sign</h1><p>${esc(D.sentBy||'Optim Recruiting')} sent this Contingent Search Agreement for ${esc(dot(D.client))}. Please read it in full, then sign at the bottom of the page.</p></div>`;
   $('#app').innerHTML=pv+`<article class="paper" aria-label="Contingent Search Agreement">${agreementHtml()}</article>`+(D.preview?'':
